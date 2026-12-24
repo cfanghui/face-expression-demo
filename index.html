@@ -5,10 +5,10 @@
 </style>
 <small>DH　 /　 第11回　 感情分析</small>
 <h1>表情の実験室</h1>
-笑っている顔と、ただ「いー」と言っている顔。モデルには区別できるかな？
-<section><h2>使い方</h2><ol><li>画面共有を止め、周りの人が映らないことを確認します。「カメラを開始」を押し、ブラウザでカメラを許可します。</li>
-<li>顔全体を正面から映します。まずは自然な顔で、次に眉を寄せて唇をぎゅっと閉じてみましょう。どの棒が伸びましたか？</li>
-<li>終わったら「停止」を押し、カメラの使用表示が消えたことを確認してください。</li></ol>
+笑顔、驚いた顔、無表情。顔の写真から学んだモデルは、あなたの表情をどう分類するでしょうか？
+<section><h2>使い方</h2><ol><li>「カメラを開始」を押し、カメラの使用を許可します。</li>
+<li>正面を向いて、笑ったり、目を大きく開いたり、さまざまな表情を試してみましょう。</li>
+<li>「停止」を押すと、カメラが終了します。</li></ol>
 <p><b>参加は自由です。</b> 映像は端末内で処理し、保存・送信しません。カメラを使わず、教員の実演を見て参加しても大丈夫です。</p>
 <details><summary>プライバシーについて</summary>
 <p>映像はこの端末のブラウザ内で処理します。このページは映像や数値を保存・送信しません。録画やマイクの使用、本人の特定はしません。感情の候補は授業用の仮説です。教員に映像や結果は届きません。</p>
@@ -21,14 +21,21 @@
 <label>表示　<select id="mode"><option value="all">顔全体の網目</option><option value="outline">輪郭と目・眉・唇</option><option value="raw">映像のみ</option></select></label>
 <br><button id="prepare">カメラなしでモデルを準備</button><span id="health" role="status">未読み込み（初回は約31 MB の表情分類モデルを取得します）</span></section>
 <section><h2>表情の分類</h2>最もスコアが高い候補　<strong id="guess"></strong><div id="scores"></div><small>7種類の表情の相対スコアです。</small></section></article>
+<section><h2>何を基準に判断するの？</h2>
+<p><b>お手本は、人が表情に名前を付けた写真です。</b><br>このページで表情を分類する AI は、画像の特徴を学習するニューラルネットワーク「EfficientNet-B2」です。学習に使われたのは、顔写真を見た人が「喜び」「驚き」などのラベルを付けた AffectNet というデータです。写真に写った本人の気持ちを聞いて付けたラベルではありません。</p>
+<p><b>① 顔の位置を見つける</b><br>画面の網目は、MediaPipe Face Landmarker が見つけた目や口などの位置を示しています。この位置を使って顔の傾きを直し、顔の部分を切り出します。</p>
+<p><b>② 顔の画像から表情を分類する</b><br>EfficientNet-B2 に渡すのは、網目を描く前の顔画像です。「口角が何ミリ上がったら喜び」という決まったルールはありません。目元や口元の形など、画像全体に現れる特徴の組み合わせをもとに、学習した7種類の表情それぞれに点数を付けます。</p></section>
 <section><h2>結果の読み方</h2>
-<p>「怒り 70%」は、7つの候補に配分したスコアのうち「怒り」が70%を占めたという意味です。本人が怒っている確率や、怒りの強さはわかりません。</p>
-<p>1位と2位が近いときは、顔の角度や照明が少し変わるだけで順位が入れ替わることがあります。表示のちらつきを抑えるため、直近の数回の結果をならしています。</p>
-<p>小さな字を読むときにも眉は寄りますね。テキストの感情分析と同じように、前後の状況がわかると、解釈はどう変わるでしょう？</p></section>
+<p><b>「喜び 90%」とは？</b><br>7つの点数を、合計が100%になるように変換します。この計算をソフトマックス（softmax）といいます。表示が急に変わらないよう、直近の結果に重みを付けて平均しています。</p>
+<p>「喜び 90%」なら、「喜び」に90%、残りの6種類に合わせて約10%のスコアが付いたということです。幸福度が90%という意味でも、100回のうち90回正解するという意味でもありません。</p>
+<p><b>表情と感情は同じ？</b><br>例えば、写真を撮るとき、特に楽しくなくても笑顔を作ることがありますよね。このモデルはその表情を「喜び」と分類するかもしれません。</p>
+<p><b>テキストの感情分析との共通点</b><br>「明日もテストだ。最高！」という文章も、本当に喜んでいるのか、皮肉なのか、文章だけでは判断が難しい場合があります。表情も同じです。</p>
+<p>ここで分析しているのは、表情や言葉として現れた情報です。人間の心を直接読み取っているわけではありません。</p></section>
 <section><h2>使用データとモデル</h2>
 <p><b>学習データ　</b>AffectNet は、インターネット上で集めた顔画像に表情などのラベルを付けたデータセットです。ラベルには、画像を見た人の判断が反映されています。<a href="https://arxiv.org/abs/1708.03985">Mollahosseini ほかによる AffectNet の原論文</a></p>
 <p><b>表情の分類　</b><a href="https://github.com/sb-ai-lab/EmotiEffLib">EmotiEffLib</a> の <a href="https://github.com/sb-ai-lab/EmotiEffLib/blob/8de2d590c5d6174cd6c381848db64da54daff46f/models/affectnet_emotions/onnx/enet_b2_7.onnx">EfficientNet-B2（enet_b2_7）</a> を <a href="https://onnxruntime.ai/docs/tutorials/web/">ONNX Runtime Web</a> で実行します。カメラ映像は学習に使いません。</p>
 <p><b>顔の網目　</b><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js">MediaPipe Face Landmarker</a> で目や口などの位置を検出し、顔の傾きを補正してから分類します。</p></section>
+<footer style="text-align:right;color:#747b78;font:12px/1.6 sans-serif;margin:20px 5px 0">By Cao Fanghui</footer>
 <script type="module">
 const $=id=>document.getElementById(id),v=document.querySelector('video'),say=t=>$('msg').textContent=t
 const canvas=$('mesh'), ctx=canvas.getContext('2d')
