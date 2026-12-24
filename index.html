@@ -4,25 +4,30 @@
 body{background:#f6f5ef;color:#163739;font:16px/1.75 system-ui,sans-serif;margin:4vh auto;padding:0 5%;max-width:940px}
 b,small,a{color:#006c65}small{letter-spacing:.14em;font-weight:bold}h1{font-size:clamp(24px,4vw,42px);margin:.25em 0;line-height:1.4}section,article{padding:20px;border-radius:16px;background:white;margin:18px 0}section{border-left:5px solid #00796e}button{font:inherit;font-weight:bold;cursor:pointer;background:#066b63;color:white;border:0;padding:10px 16px;border-radius:10px;margin:4px 4px 4px 0}button:disabled{opacity:.46;cursor:auto}#off{background:#953b24}#sample{background:#d7eee5;color:#134c44}
 article{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}video{width:100%;transform:scaleX(-1);border-radius:12px}aside{background:#103838;color:white;min-height:200px;display:grid;place-items:center;border-radius:12px;text-align:center;padding:10px}progress{display:block;width:100%;accent-color:#00796e;height:19px;margin:4px 0 14px}output{float:right;font-variant-numeric:tabular-nums}p{margin:.45em 0}footer{font-size:14px} @media(max-width:660px){article{grid-template-columns:1fr}section,article{padding:14px}aside{min-height:115px}}
-#stage{position:relative;width:100%;line-height:0}canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);pointer-events:none}video:not([hidden]){display:block}article{grid-template-columns:1.4fr 1fr}select{font:inherit;padding:4px;border-radius:6px}#guess{color:#a04421}#readout{border-top:1px solid #ccdcd9;padding-top:10px}#msg{font-size:14px}aside{align-content:center;gap:12px}progress{margin-bottom:4px}@media(max-width:660px){article{grid-template-columns:1fr}} #guess{font-size:1.5em;display:block}#readout{border:0;padding:0}#rank{margin-top:12px}#rank progress{height:16px;margin:0 0 7px}#bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 22px;margin-top:14px}summary{cursor:pointer;font-weight:bold;color:#006c65}details{margin:14px 0}#other{min-height:3.5em}#motion{display:block}article>div{min-width:0}#cal{font-size:14px}#msg{min-height:2em}#stage{overflow:hidden}select{max-width:100%}footer{padding:16px 0} </style>
+#stage{position:relative;width:100%;line-height:0}canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);pointer-events:none}video:not([hidden]){display:block}article{grid-template-columns:1.4fr 1fr}select{font:inherit;padding:4px;border-radius:6px}#guess{color:#a04421}#readout{border-top:1px solid #ccdcd9;padding-top:10px}#msg{font-size:14px}aside{align-content:center;gap:12px}progress{margin-bottom:4px}@media(max-width:660px){article{grid-template-columns:1fr}} #guess{font-size:1.5em;display:block}#readout{border:0;padding:0}#rank{margin-top:12px}#rank progress{height:16px;margin:0 0 7px}#bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 22px;margin-top:14px}summary{cursor:pointer;font-weight:bold;color:#006c65}details{margin:14px 0}#other{min-height:3.5em}#motion{display:block}article>div{min-width:0}#cal{font-size:14px}#msg{min-height:2em}#stage{overflow:hidden}select{max-width:100%}footer{padding:16px 0} article{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}body{max-width:1180px}h2{font-size:19px;margin:0 0 10px}#guessB{font-size:1.5em;color:#824326;display:block}#topB progress{margin:0 0 7px;accent-color:#ac623d}#prepare{font-size:14px;margin-top:12px}#health{display:block;font-size:14px}#other{min-height:0}#stage{width:100%}aside{min-height:160px}#readout{padding:0}summary{padding:6px 0}#rank,#topB{margin:10px 0} @media(max-width:940px){article{grid-template-columns:1fr 1fr}article>div:first-child{grid-column:1/-1}aside{max-width:480px;margin:auto}}@media(max-width:560px){article{grid-template-columns:1fr}} </style>
 <small>DH　 /　 第11回　 表情の実験室</small>
-<h1>口角が上がったら、うれしい？</h1>
-証明写真を撮るつもりで、にっこり。次は「いー」と言ってみよう。網目と感情の候補はどう変わるかな？
+<h1>同じ顔を、二つの方法で読む</h1>
+証明写真を撮るつもりで、にっこり。次は「いー」と言ってみよう。二つの方法で、いちばん上の候補は同じかな？
 <section><b>カメラは任意です。使わずに「例を見る」でも参加できます。例を選ぶとカメラは停止します。</b>
 <p>映像はこの端末のブラウザ内で処理します。このページは映像や数値を保存・送信しません。録画やマイクの使用、本人の特定はしません。感情の候補は授業用の仮説です。教員に映像や結果は届きません。</p>
-<p>ページの表示には GitHub Pages、モデルの準備には jsDelivr と Google のサーバーを利用します。接続先に IP アドレスなどのアクセス情報が伝わります。</p>
+<p>ページの表示には GitHub Pages、モデルと実行環境の準備には GitHub Pages、jsDelivr と Google のサーバーを利用します。接続先に IP アドレスなどのアクセス情報が伝わります。</p>
 周りの人や個人情報が映らない向きにして、画面共有を止めてください。終了時は「停止」を押し、カメラの使用表示が消えたか確認しましょう。許可はブラウザのサイト設定で取り消せます。</section>
 <button id="sample">カメラなしで例を見る</button><button id="on">説明を読んでカメラを開始</button><button id="off" disabled>停止</button>
 <label>　例を選ぶ <select id="pick"><option value="">全13例</option></select></label>
 <article><div><aside><div id="stage"><video muted playsinline hidden></video><canvas id="mesh"></canvas></div><span id="msg" role="status">カメラはオフです</span></aside><p><label>カメラ表示　<select id="mode"><option value="all">顔全体の網目</option><option value="outline">輪郭と目・眉・唇</option><option value="raw">映像のみ</option></select></label></p><button id="cal" disabled>基準を測り直す</button><p>開始時は顔の力を抜いて正面を見ます。基準が決まったら、眉を寄せたり、唇をぎゅっと閉じたりしてみましょう。</p></div>
-<div><div id="readout">顔の動き　<b id="motion">未測定</b><br>表情からの推測　<b id="guess">—</b><p id="other">架空の例でも試せます。</p></div><b>候補とルールの一致度</b><div id="rank"></div>100点満点の授業用スコアです。本人の気持ちを当てる確率ではありません。</div></article>
+<div><h2>A　ルールで読む</h2>授業用の13候補<div id="readout"><b id="guess">—</b></div><div id="rank"></div>動きとルールの一致度（100点満点）<p><b id="motion">未測定</b></p><p id="other"></p></div>
+<div><h2>B　学習モデルで読む</h2>OpenCV の7分類<b id="guessB">カメラ使用時のみ</b><div id="topB"></div>7分類の中での相対的な重み。本人の感情の確率ではありません。<br><button id="prepare">カメラなしでモデルを準備</button><span id="health">未読み込み</span></div></article>
+<p><b>比べるのは候補の名前と順位です。</b> A の点数と B の％は意味が違います。カメラなしの13例には顔画像がないため、A だけを表示します。</p>
+<section><h2>人間なら意見がそろう？</h2>FER+ では、同じ顔写真に10人がラベルを付けました。いちばん多い答えは、必ず過半数になるでしょうか。
+<details><summary>実際の投票結果を見る</summary>無表情 4人、怒り 3人、嫌悪 2人、悲しみ 1人。最多の「無表情」を選ばなかった人は6人です。あなたなら一つのラベルにまとめますか？<p><a href="https://github.com/microsoft/FERPlus">Microsoft FER+</a>　fer2013new.csv の fer0000000.png。写真は掲載していません。この投票は B の出力とは別の資料です。</p></details></section>
 <details><summary>顔の動きを数値で見る（14項目）</summary><div id="bars"></div></details>
 <b>同じ笑顔でも、友達に会ったときと、写真を撮るときではどう違う？</b>
 <p>0〜1 の値は動きの目安です。口角は左右の平均です。照明や顔の向きでも変わります。自分の中での変化を見てみましょう。</p>
-<details><summary>どうやって感情を推測したの？</summary><p>MediaPipe が測った顔の動きを、最初の約2秒間の自分の顔と比べます。短い変化をならしてから、授業用のルールで候補を並べます。5点未満の候補は表示せず、最高点が15点未満なら判断を保留します。</p>
+<details><summary>二つの方法の仕組みは？</summary><p>A では MediaPipe が測った顔の動きを、最初の約2秒間の自分の顔と比べます。短い変化をならしてから、授業用のルールで候補を並べます。5点未満の候補は表示せず、最高点が15点未満なら判断を保留します。</p>
 <p>例えば、口角が下がって眉の内側も上がると「悲しみ」、眉が下がって唇を押し合わせると「怒り」の点が上がります。目を細めて鼻にしわを寄せると「苦痛」も候補になります。</p>
 <p>「ぼんやり」は、動きが少ない状態が続いて視線が下がるなどの条件につけた仮の名前です。集中していても同じ結果になります。痛みや怒りの有無、強さ、集中度は判定できません。自分で作った表情だけで試し、人の評価には使わないでください。</p>
-<p>「例を見る」では架空の数値を同じルールに通します。基準や測定値は停止時に消去します。</p></details><footer>MediaPipe Face Landmarker　／　<a href="https://pubmed.ncbi.nlm.nih.gov/31313636/">Barrett et al. (2019) のレビュー</a>　／　タブを離れると自動停止します。</footer>
+<p>「例を見る」では架空の数値を同じルールに通します。基準や測定値は停止時に消去します。</p><p>B は同じフレームの両目、鼻、口角を基準に顔を整え、112 × 112 ピクセルの画像を学習済みモデルに渡します。怒り、嫌悪、恐れ、喜び、無表情、悲しみ、驚きの7種類の出力に softmax を適用し、上位3件を表示します。A は直前の動きも使います。</p>
+<a href="https://huggingface.co/opencv/facial_expression_recognition">OpenCV Progressive Teacher（MobileFaceNet）</a>　<a href="./LICENSE.txt">Apache 2.0</a>　<a href="https://onnxruntime.ai/docs/tutorials/web/">ONNX Runtime Web</a></details><footer>MediaPipe Face Landmarker　／　<a href="https://pubmed.ncbi.nlm.nih.gov/31313636/">Barrett et al. (2019) のレビュー</a>　／　タブを離れると自動停止します。</footer>
 <script type="module">
 const $=id=>document.getElementById(id),v=document.querySelector('video'),say=t=>$('msg').textContent=t
 const canvas=$('mesh'), ctx=canvas.getContext('2d')
@@ -46,6 +51,80 @@ function draw(points,F){
  }
 }
 const names=['口角が上がる','口が開く','眉の内側が上がる','口角が下がる','目を閉じる','眉が下がる','唇を押し合わせる','目を細める','鼻にしわを寄せる','上唇が上がる','目を見開く','唇を横に引く','眉の左右差','視線が下がる']
+const labelsB=['怒り','嫌悪','恐れ','喜び','無表情','悲しみ','驚き']
+const patch=document.createElement('canvas');patch.width=patch.height=112
+const px=patch.getContext('2d',{willReadFrequently:true})
+const inputCamera=document.createElement('canvas'),ic=inputCamera.getContext('2d')
+const bRows=Array.from({length:3},()=>{
+ const e=document.createElement('div');e.innerHTML='<span></span><output></output><progress max="100" value="0"></progress>';$('topB').append(e);return e
+})
+let ort,session,preparing,seq=0,inFlight=false,prev=-Infinity
+function clearB(text){
+ seq++;prev=-Infinity;$('guessB').textContent=text
+ for(const e of bRows){e.firstChild.textContent='—';e.children[1].value='';e.lastChild.value=0}
+ px.clearRect(0,0,112,112)
+}
+async function loadB(){
+ if(session)return session
+ if(preparing)return preparing
+ $('prepare').disabled=true;$('health').textContent='モデルを読み込んでいます…'
+ preparing=(async()=>{
+ const cdn='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/'
+ ort=await import(cdn+'ort.wasm.min.mjs')
+ ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=cdn;ort.env.logLevel='error'
+ const response=await fetch('./fer.onnx')
+ if(!response.ok)throw Error('model')
+ const temp=await ort.InferenceSession.create(await response.arrayBuffer(),{executionProviders:['wasm'],logSeverityLevel:3})
+ const test=await runB(temp,new Float32Array(37632))
+ if(test.length!==7||!test.every(Number.isFinite))throw Error('output')
+ session=temp;$('health').textContent='準備完了（カメラ映像を使わずに動作確認済み）'
+ return session
+ })().catch(err=>{$('health').textContent='読み込めませんでした。A はそのまま使えます。';$('prepare').disabled=false;preparing=null;throw err})
+ return preparing
+}
+$('prepare').onclick=()=>loadB().catch(()=>{})
+async function runB(net,data){
+ const y=await net.run({data:new ort.Tensor('float32',data,[1,3,112,112])})
+ const v=Array.from(y.label.data),max=Math.max(...v),weights=v.map(x=>Math.exp(x-max)),sum=weights.reduce((a,b)=>a+b,0)
+ return weights.map(w=>w/sum)
+}
+function transform(points){
+ const target=[[38.2946,51.6963],[73.5318,51.5014],[56.0252,71.7366],[41.5493,92.3655],[70.7299,92.2041]]
+ const mean=(ps,i)=>ps.reduce((s,p)=>s+p[i],0)/ps.length
+ const x=mean(points,0),y=mean(points,1),u=mean(target,0),v=mean(target,1)
+ let a=0,b=0,r=0
+ for(let i=0;i<5;i++){
+  const X=points[i][0]-x,Y=points[i][1]-y,U=target[i][0]-u,V=target[i][1]-v
+  a+=X*U+Y*V;b+=X*V-Y*U;r+=X*X+Y*Y
+ }
+ if(!(r>1))return null
+ a/=r;b/=r;return [a,b,-b,a,u-a*x+b*y,v-b*x-a*y]
+}
+function aligned(points){
+ const w=inputCamera.width,h=inputCamera.height
+ const coords=[468,473,1,61,291].map(i=>[points[i].x*w,points[i].y*h])
+ const mat=transform(coords);if(!mat)return
+ px.save();px.fillStyle='black';px.fillRect(0,0,112,112);px.setTransform(...mat);px.drawImage(inputCamera,0,0);px.restore()
+ const rgba=px.getImageData(0,0,112,112).data,data=new Float32Array(37632)
+ for(let k=0;k<12544;k++)for(let c=0;c<3;c++)data[c*12544+k]=rgba[4*k+c]/127.5-1
+ return data
+}
+async function compareFrame(points,t){
+ if(!baseLine||!session||inFlight||t-prev<220)return
+ const ticket=seq,values=smoothed.slice(),duration=t-quiet
+ prev=t;inFlight=true
+ try{
+  const data=aligned(points);if(!data)return
+  const scores=await runB(session,data)
+  if(seq!==ticket)return
+  explain(values,duration)
+  const order=scores.map((score,i)=>({score,i})).sort((a,b)=>b.score-a.score)
+  $('guessB').textContent=labelsB[order[0].i]
+  bRows.forEach((e,k)=>{const {i,score}=order[k];e.firstChild.textContent=(k+1)+'　'+labelsB[i];e.children[1].value=(100*score).toFixed(1)+'%';e.lastChild.value=score*100})
+ }catch{if(seq===ticket){clearB('B の計算を中断しました');session=null;preparing=null;$('prepare').disabled=false;$('health').textContent='再度準備してください。'}}
+ finally{inFlight=false}
+}
+
 function signals(s){
  const pair=k=>((s[k+'Left']||0)+(s[k+'Right']||0))/2
  const diff=k=>Math.abs((s[k+'Left']||0)-(s[k+'Right']||0))
@@ -107,6 +186,7 @@ function explain(a,still=0){
 }
 let key=0,raf,model,example=0,baseLine,frames,smoothed,started,quiet,lastT,updated
 function reset(){
+ clearB('カメラ使用時のみ');inputCamera.width=0;inputCamera.height=0
  baseLine=null;frames=[];smoothed=null;started=quiet=lastT=updated=null;explain(null)
 }
 function track(raw,t){
@@ -123,10 +203,10 @@ function track(raw,t){
  smoothed=a.map((x,i)=>smoothed?smoothed[i]+alpha*(x-smoothed[i]):x)
  lastT=t
  if(quiet===null||smoothed.some((x,i)=>i!==13&&i!==4&&x>.19))quiet=t
- if(updated===null||t-updated>=100){explain(smoothed,t-quiet);updated=t}
+ if(!session&&(updated===null||t-updated>=100)){explain(smoothed,t-quiet);updated=t}
 }
 function stop(){key++;$('pick').value='';cancelAnimationFrame(raf);v.srcObject?.getTracks().forEach(t=>t.stop());v.srcObject=null;v.hidden=true;model?.close();model=null;reset();ctx.clearRect(0,0,canvas.width,canvas.height);say('カメラはオフです');$('on').disabled=false;$('off').disabled=true;$('cal').disabled=true}
-$('cal').onclick=()=>{reset();say('正面を見て、顔の力を抜いてください。')}
+$('cal').onclick=()=>{reset();clearB('基準を測定中');say('正面を見て、顔の力を抜いてください。')}
 $('off').onclick=stop;window.onpagehide=stop;document.onvisibilitychange=()=>{if(document.hidden)stop()}
 examples.forEach(([label],i)=>$('pick').add(new Option(label,i)))
 function sample(i){
@@ -140,7 +220,7 @@ $('pick').onchange=e=>{if(e.target.value!=='')sample(Number(e.target.value))}
 $('sample').onclick=()=>sample(example)
 reset();
 $('on').onclick=async()=>{
- stop();const id=key;$('on').disabled=true;$('off').disabled=false;say('モデルを準備中です。カメラはオフです')
+ stop();const id=key;clearB('準備中');loadB().catch(()=>{if(key===id)clearB('読み込み失敗')});$('on').disabled=true;$('off').disabled=false;say('モデルを準備中です。カメラはオフです')
  try{
  const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/'
  const {FaceLandmarker,FilesetResolver}=await import(base+'vision_bundle.mjs')
@@ -152,13 +232,15 @@ $('on').onclick=async()=>{
  let last=-1
  function frame(t){if(id!==key)return
  try{if(v.readyState>=2&&last!==v.currentTime){last=v.currentTime
- const result=m.detectForVideo(v,t);draw(result.faceLandmarks[0],FaceLandmarker);const a=result.faceBlendshapes[0]?.categories
+ if(inputCamera.width!==v.videoWidth||inputCamera.height!==v.videoHeight){inputCamera.width=v.videoWidth;inputCamera.height=v.videoHeight}
+ ic.drawImage(v,0,0)
+ const result=m.detectForVideo(inputCamera,t);draw(result.faceLandmarks[0],FaceLandmarker);const a=result.faceBlendshapes[0]?.categories
  if(a&&a.length){
  const s=Object.fromEntries(a.map(x=>[x.categoryName,x.score]))
  if(baseLine&&lastT===null)say('カメラ使用中　端末内で処理しています')
- track(signals(s),t)
+ track(signals(s),t);compareFrame(result.faceLandmarks[0],t)
  }else{
- if(!baseLine)reset()
+ clearB('顔を探しています');if(!baseLine){frames=[];started=null;explain(null)}
  else{smoothed=null;lastT=quiet=updated=null;explain(null)}
  say('カメラ使用中　正面を向いてみましょう')
  }}
