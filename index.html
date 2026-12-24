@@ -1,17 +1,17 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>表情の実験室｜第11回 感情分析</title>
+<title>表情の実験室</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:4vw 20px;background:#f5f6ef;color:#203f40;font:16px/1.75 'UD Digi Kyokasho NP-R','Hiragino Sans',sans-serif}h1,h2{line-height:1.35;margin:0 0 12px}h1{font-size:clamp(26px,4vw,40px)}h2{font-size:21px}small,a,summary,#msg{color:#14675f}section,details{background:white;padding:20px;border-radius:18px;margin:14px 0}summary{cursor:pointer}article{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}article section{margin:0;min-width:0}button,select{font:inherit;border:1px solid #abd0c6;border-radius:12px;padding:7px 13px;background:#eff7f3;color:#155550;margin:4px 4px 4px 0;cursor:pointer}#on{background:#16675e;color:white}button:disabled{opacity:.5;cursor:default}#stage{position:relative;background:#143333;border-radius:14px;overflow:hidden;min-height:150px;margin:10px 0}#stage:has(video[hidden]){aspect-ratio:4/3;display:grid;place-items:center;color:#cde8df}#stage:has(video[hidden]):before{content:'カメラはオフです'}video,canvas{width:100%;transform:scaleX(-1)}video:not([hidden]){display:block}canvas{position:absolute;inset:0}output{float:right;font-variant-numeric:tabular-nums}progress{width:100%;display:block;height:12px;accent-color:#278779;margin-bottom:9px}strong{color:#a04429;font-size:26px}p{margin:8px 0}#health{display:block;font-size:14px}ol{padding-left:1.5em;margin:0}@media(max-width:740px){article{grid-template-columns:1fr}body{padding:16px}section{padding:14px}}
 </style>
-<small>DH　 /　 第11回　 感情分析</small>
+
 <h1>表情の実験室</h1>
 笑顔、驚いた顔、無表情。顔の写真から学んだモデルは、あなたの表情をどう分類するでしょうか？
 <section><h2>使い方</h2><ol><li>「カメラを開始」を押し、カメラの使用を許可します。</li>
 <li>正面を向いて、笑ったり、目を大きく開いたり、さまざまな表情を試してみましょう。</li>
 <li>「停止」を押すと、カメラが終了します。</li></ol>
-<p><b>参加は自由です。</b> 映像は端末内で処理し、保存・送信しません。カメラを使わず、教員の実演を見て参加しても大丈夫です。</p>
+<p><b>カメラの使用は任意です。</b> 映像は端末内で処理し、保存・送信しません。</p>
 <details><summary>プライバシーについて</summary>
-<p>映像はこの端末のブラウザ内で処理します。このページは映像や数値を保存・送信しません。録画やマイクの使用、本人の特定はしません。感情の候補は授業用の仮説です。教員に映像や結果は届きません。</p>
+<p>映像はこの端末のブラウザ内で処理します。このページは映像や分析結果を保存しません。録画やマイクの使用、本人の特定はしません。映像や分析結果が第三者に送信されることはありません。</p>
 <p>ページの表示には GitHub Pages、モデルと実行環境の準備には GitHub（モデルの配信を含む）、jsDelivr と Google のサーバーを利用します。接続先に IP アドレスなどのアクセス情報が伝わります。</p>
 <p>別のタブに移ると撮影を停止します。カメラの許可はブラウザのサイト設定から取り消せます。</p></details></section>
 <article><section><h2>カメラ</h2>
@@ -35,7 +35,7 @@
 <p><b>学習データ　</b>AffectNet は、インターネット上で集めた顔画像に表情などのラベルを付けたデータセットです。ラベルには、画像を見た人の判断が反映されています。<a href="https://arxiv.org/abs/1708.03985">Mollahosseini ほかによる AffectNet の原論文</a></p>
 <p><b>表情の分類　</b><a href="https://github.com/sb-ai-lab/EmotiEffLib">EmotiEffLib</a> の <a href="https://github.com/sb-ai-lab/EmotiEffLib/blob/8de2d590c5d6174cd6c381848db64da54daff46f/models/affectnet_emotions/onnx/enet_b2_7.onnx">EfficientNet-B2（enet_b2_7）</a> を <a href="https://onnxruntime.ai/docs/tutorials/web/">ONNX Runtime Web</a> で実行します。カメラ映像は学習に使いません。</p>
 <p><b>顔の網目　</b><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js">MediaPipe Face Landmarker</a> で目や口などの位置を検出し、顔の傾きを補正してから分類します。</p></section>
-<footer style="text-align:right;color:#747b78;font:12px/1.6 sans-serif;margin:20px 5px 0">By Cao Fanghui</footer>
+<footer style="text-align:center;color:#747b78;font:12px/1.6 sans-serif;margin:20px 5px 0">© 2026 Cao Fanghui</footer>
 <script type="module">
 const $=id=>document.getElementById(id),v=document.querySelector('video'),say=t=>$('msg').textContent=t
 const canvas=$('mesh'), ctx=canvas.getContext('2d')
