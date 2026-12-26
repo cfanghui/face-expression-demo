@@ -9,7 +9,7 @@
 <section><h2>使い方</h2><ol><li>「カメラを開始」を押し、カメラの使用を許可します。</li>
 <li>正面を向いて、笑ったり、目を大きく開いたり、さまざまな表情を試してみましょう。</li>
 <li>「停止」を押すと、カメラが終了します。</li></ol>
-<p><b>カメラの使用は任意です。</b> 映像は端末内で処理し、保存・送信しません。</p>
+<p><b>カメラを使って、表情の変化をリアルタイムで観察できます。</b><br>映像はお使いの端末内で処理され、録画・保存・外部送信は行われません。</p>
 <details><summary>プライバシーについて</summary>
 <p>映像はこの端末のブラウザ内で処理します。このページは映像や分析結果を保存しません。録画やマイクの使用、本人の特定はしません。映像や分析結果が第三者に送信されることはありません。</p>
 <p>ページの表示には GitHub Pages、モデルと実行環境の準備には GitHub（モデルの配信を含む）、jsDelivr と Google のサーバーを利用します。接続先に IP アドレスなどのアクセス情報が伝わります。</p>
@@ -19,7 +19,7 @@
 <div id="stage"><video muted playsinline hidden></video><canvas id="mesh"></canvas></div>
 <div id="msg" role="status"></div>
 <label>表示　<select id="mode"><option value="all">顔全体の網目</option><option value="outline">輪郭と目・眉・唇</option><option value="raw">映像のみ</option></select></label>
-<br><button id="prepare">カメラなしでモデルを準備</button><span id="health" role="status">未読み込み（初回は約31 MB の表情分類モデルを取得します）</span></section>
+<br><button id="prepare">モデルを事前に読み込む</button><span id="health" role="status">未読み込み（初回は約31 MB の表情分類モデルを取得します）</span></section>
 <section><h2>表情の分類</h2>最もスコアが高い候補　<strong id="guess"></strong><div id="scores"></div><small>7種類の表情の相対スコアです。</small></section></article>
 <section><h2>何を基準に判断するの？</h2>
 <p><b>お手本は、人が表情に名前を付けた写真です。</b><br>このページで表情を分類する AI は、画像の特徴を学習するニューラルネットワーク「EfficientNet-B2」です。学習に使われたのは、顔写真を見た人が「喜び」「驚き」などのラベルを付けた AffectNet というデータです。写真に写った本人の気持ちを聞いて付けたラベルではありません。</p>
